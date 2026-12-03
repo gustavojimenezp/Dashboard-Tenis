@@ -550,6 +550,38 @@ var PROGRAMACION = [
       [1,"JUAN CARLOS ARANGO","BRANDO POLO","4ta"],[2,"EVELYN PÉREZ","BREINY BOTET","Damas"],
       [3,"JUAN JOSÉ MARTINEZ","JUAN DANIEL TABOADA","3ra"],[5,"SANTIAGO DUSSAN","ADAN HERRERA","4ta"],
       [7,"ANDRÉS CIFUENTES","ANDRÉS ROMÁN","4ta"]]}
+  ]},
+  /* Lunes a viernes: la cancha aún no está asignada (null) */
+  { dia:"Lunes", fecha:"2026-11-30", pdf:"", turnos:[
+    { hora:"6:00", p:"a. m.", h:6, partidos:[[null,"MARTÍN TARAZONA","NICOLÁS ARRAZOLA","4ta"],[null,"PEDRO GOENAGA","LUIS GÓMEZ","3ra"]]},
+    { hora:"6:00", p:"p. m.", h:18, partidos:[[null,"MARCELA TORRES","MAURICIO MENDÍVIL","3ra"]]},
+    { hora:"7:20", p:"p. m.", h:19+20/60, partidos:[[null,"MARÍA JOSÉ BAYONA","LEONARDO VERA","3ra"]]}
+  ]},
+  { dia:"Martes", fecha:"2026-12-01", pdf:"", turnos:[
+    { hora:"6:00", p:"a. m.", h:6, partidos:[[null,"NICOLÁS ARRAZOLA","CAMILO SALADÉN","4ta"]]},
+    { hora:"3:00", p:"p. m.", h:15, partidos:[[null,"MAURICIO LOZANO","MANUEL DÍAZ","4ta"]]},
+    { hora:"4:15", p:"p. m.", h:16.25, partidos:[[null,"GUSTAVO GIMÉNEZ","DANIEL SUARES","4ta"]]},
+    { hora:"6:00", p:"p. m.", h:18, partidos:[[null,"MARÍA JOSÉ BAYONA","CAMILO SOTO","3ra"]]},
+    { hora:"8:00", p:"p. m.", h:20, partidos:[[null,"JUAN DIEGO VELASQUEZ","LEONARDO VERA","4ta"],[null,"JOSÉ CARRASCAL","DUBLIN CHEDRAUI","3ra"]]}
+  ]},
+  { dia:"Miércoles", fecha:"2026-12-02", pdf:"", turnos:[
+    { hora:"6:00", p:"a. m.", h:6, partidos:[[null,"FELIPE CAMACHO","JORGE RODRIGUEZ","2da"]]},
+    { hora:"5:00", p:"p. m.", h:17, partidos:[[null,"LAURA CABRERA","FABIANA MEDINA","Damas"]]},
+    { hora:"6:00", p:"p. m.", h:18, partidos:[[null,"GIOVANNI COLETTA","MARÍA ABONDANO","4ta"]]},
+    { hora:"7:30", p:"p. m.", h:19.5, partidos:[[null,"FABIO ZAPATA","ARNALDO GÉLIZ","2da"]]},
+    { hora:"8:00", p:"p. m.", h:20, partidos:[[null,"JOSÉ BERMEJO","GIUSEPPE ABBRESCIA","4ta"]]}
+  ]},
+  { dia:"Jueves", fecha:"2026-12-03", pdf:"", turnos:[
+    { hora:"5:00", p:"p. m.", h:17, partidos:[[null,"KAROLL MARTINEZ","MARÍA JOSÉ CABALLERO","Damas"]]},
+    { hora:"6:00", p:"p. m.", h:18, partidos:[[null,"ADRIANA NIÑO","LUCIANA PEREIRA","Damas"]]},
+    { hora:"7:00", p:"p. m.", h:19, partidos:[[null,"ANA MURGAS","STELLA DE AVILA","Damas"]]},
+    { hora:"8:00", p:"p. m.", h:20, partidos:[[null,"HÉCTOR ROMERO","SAMUEL PLAZAS","5ta"],[null,"ALDAIR TORRENEGRA","DANIEL CASTAÑO","5ta"]]}
+  ]},
+  { dia:"Viernes", fecha:"2026-12-04", pdf:"", turnos:[
+    { hora:"6:00", p:"a. m.", h:6, partidos:[[null,"AMAURY BLANDON","GINA PIÑERES","4ta"]]},
+    { hora:"5:00", p:"p. m.", h:17, partidos:[[null,"EVELYN PÉREZ","MARÍA JOSÉ PRADO","Damas"]]},
+    { hora:"6:00", p:"p. m.", h:18, partidos:[[null,"JEFFRY BERDUGO","BARTOLOMEO ROMANO","4ta"]]},
+    { hora:"8:00", p:"p. m.", h:20, partidos:[[null,"JUAN VALLE","ANDRÉS FAJARDO","5ta"],[null,"JUAN FELIPE ROMÁN","YEISSON CASTRO","5ta"]]}
   ]}
 ];
 var PREMIOS = [
@@ -979,7 +1011,7 @@ function adminProg(M){
   var h='<div class="panel"><h3>Agregar partido</h3><div class="grid-f">'+
     '<div class="field"><label for="ap-fecha">Fecha</label><input id="ap-fecha" type="date" value="'+esc(f.fecha)+'"></div>'+
     '<div class="field"><label for="ap-hora">Hora</label><input id="ap-hora" type="time" step="900" value="'+esc(f.hora)+'"></div>'+
-    '<div class="field"><label for="ap-cancha">Cancha</label><input id="ap-cancha" type="number" min="1" max="30" value="'+esc(f.cancha)+'"></div>'+
+    '<div class="field"><label for="ap-cancha">Cancha (opcional)</label><input id="ap-cancha" type="number" min="1" max="30" value="'+esc(f.cancha)+'"></div>'+
     '<div class="field"><label for="ap-cat">Categoría</label><select id="ap-cat">'+CATS.map(function(c){return opt(c,c,f.cat);}).join("")+'</select></div>'+
     '<div class="field"><label for="ap-g">Grupo</label><select id="ap-g">'+gs.map(function(x,i){return opt(String(i+1),"Grupo "+(i+1),f.g);}).join("")+'</select></div>'+
     '<div class="field"><label for="ap-j1">Jugador 1</label><select id="ap-j1">'+pls.map(function(p){return opt(p,cap(p),f.j1);}).join("")+'</select></div>'+
@@ -992,7 +1024,7 @@ function adminProg(M){
   d.turnos.forEach(function(t){t.partidos.forEach(function(x){
     var r=progRows.filter(function(z){return z.id===x[4];})[0];if(!r)return;var id=String(r.id),msg=adm.msg["p"+id]||"";
     h+='<div class="arow" data-pid="'+id+'"><div class="top"><span class="cat '+catCls(r.categoria)+'">'+esc(r.categoria)+'</span><span class="vs">'+esc(cap(r.jugador1))+' <span style="color:var(--muted);font-weight:400">vs</span> '+esc(cap(r.jugador2))+'</span></div>'+
-    '<div class="ctrl"><label>Fecha <input type="date" data-p="fecha" value="'+esc(r.fecha)+'"></label><label>Hora <input type="time" step="900" data-p="hora" value="'+esc(String(r.hora).slice(0,5))+'"></label><label>Cancha <input type="number" min="1" max="30" style="width:4.5em" data-p="cancha" value="'+r.cancha+'"></label>'+
+    '<div class="ctrl"><label>Fecha <input type="date" data-p="fecha" value="'+esc(r.fecha)+'"></label><label>Hora <input type="time" step="900" data-p="hora" value="'+esc(String(r.hora).slice(0,5))+'"></label><label>Cancha <input type="number" min="1" max="30" style="width:4.5em" data-p="cancha" value="'+(r.cancha==null?"":r.cancha)+'"></label>'+
     '<span class="btns"><button class="b sm pri" data-act="save-prog">Guardar</button><button class="b sm danger" data-act="del-prog">Eliminar</button></span></div><div class="msg '+(msg.indexOf("✓")>=0?"ok":"err")+'">'+esc(msg)+'</div></div>';
   });});
   return h+'</div>';
@@ -1034,9 +1066,9 @@ async function delRes(row,btn){
   adm.msg[row.getAttribute("data-id")]=r.error?"No se borró: "+r.error.message:"Resultado borrado ✓";await loadData();render();
 }
 async function addProg(){
-  var f=adm.form,c=+f.cancha;
+  var f=adm.form,c=f.cancha===""?null:+f.cancha;
   if(!f.fecha||!f.hora){adm.msg.add="Elige la fecha y la hora.";render();return;}
-  if(!(c>=1&&c<=30)){adm.msg.add="La cancha debe ser un número entre 1 y 30.";render();return;}
+  if(c!==null&&!(c>=1&&c<=30)){adm.msg.add="La cancha debe ser un número entre 1 y 30, o déjala vacía si aún no está asignada.";render();return;}
   if(!f.j1||!f.j2||f.j1===f.j2){adm.msg.add="Elige dos jugadores distintos del grupo.";render();return;}
   var r=await sb.from("programacion").insert({fecha:f.fecha,hora:f.hora,cancha:c,categoria:f.cat,jugador1:f.j1,jugador2:f.j2});
   adm.msg.add=r.error?"No se agregó: "+r.error.message:"Agregado ✓ "+cap(f.j1)+" vs "+cap(f.j2);
@@ -1044,8 +1076,9 @@ async function addProg(){
   render();
 }
 async function saveProg(row){
-  var id=+row.getAttribute("data-pid"),v={fecha:row.querySelector('[data-p="fecha"]').value,hora:row.querySelector('[data-p="hora"]').value,cancha:+row.querySelector('[data-p="cancha"]').value};
-  if(!v.fecha||!v.hora||!(v.cancha>=1&&v.cancha<=30)){row.querySelector(".msg").className="msg err";row.querySelector(".msg").textContent="Revisa la fecha, la hora y la cancha (1 a 30).";return;}
+  var id=+row.getAttribute("data-pid"),v={fecha:row.querySelector('[data-p="fecha"]').value,hora:row.querySelector('[data-p="hora"]').value,cancha:row.querySelector('[data-p="cancha"]').value};
+  v.cancha=v.cancha===""?null:+v.cancha;
+  if(!v.fecha||!v.hora||(v.cancha!==null&&!(v.cancha>=1&&v.cancha<=30))){row.querySelector(".msg").className="msg err";row.querySelector(".msg").textContent="Revisa la fecha y la hora. La cancha va de 1 a 30, o vacía si aún no está asignada.";return;}
   var r=await sb.from("programacion").update(v).eq("id",id);
   adm.msg["p"+id]=r.error?"No se guardó: "+r.error.message:"Guardado ✓";
   if(!r.error){await loadData();var k=PROGRAMACION.map(function(d){return d.fecha;}).indexOf(v.fecha);if(k>=0)adm.pday=k;}
